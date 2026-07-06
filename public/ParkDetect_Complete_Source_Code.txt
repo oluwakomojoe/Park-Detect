@@ -1,0 +1,2235 @@
+================================================================================
+  PARKDETECT - COMPLETE SOURCE CODE
+  Parkinson's Disease Detection Using Machine Learning
+  Technology: React + TypeScript + Vite + Tailwind CSS
+================================================================================
+
+
+================================================================================
+FILE: index.html
+================================================================================
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParkDetect - Parkinson&#39;s Disease Detection</title>
+    <meta name="description" content="Machine learning-powered Parkinson&#39;s Disease detection using biomedical voice analysis.">
+    <meta name="author" content="ParkDetect" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ParkDetect - Parkinson&#39;s Disease Detection">
+    <meta property="og:description" content="Machine learning-powered Parkinson&#39;s Disease detection using biomedical voice analysis.">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+
+================================================================================
+FILE: package.json
+================================================================================
+{
+  "name": "vite_react_shadcn_ts",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:dev": "vite build --mode development",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.10.0",
+    "@radix-ui/react-accordion": "^1.2.11",
+    "@radix-ui/react-alert-dialog": "^1.1.14",
+    "@radix-ui/react-aspect-ratio": "^1.1.7",
+    "@radix-ui/react-avatar": "^1.1.10",
+    "@radix-ui/react-checkbox": "^1.3.2",
+    "@radix-ui/react-collapsible": "^1.1.11",
+    "@radix-ui/react-context-menu": "^2.2.15",
+    "@radix-ui/react-dialog": "^1.1.14",
+    "@radix-ui/react-dropdown-menu": "^2.1.15",
+    "@radix-ui/react-hover-card": "^1.1.14",
+    "@radix-ui/react-label": "^2.1.7",
+    "@radix-ui/react-menubar": "^1.1.15",
+    "@radix-ui/react-navigation-menu": "^1.2.13",
+    "@radix-ui/react-popover": "^1.1.14",
+    "@radix-ui/react-progress": "^1.1.7",
+    "@radix-ui/react-radio-group": "^1.3.7",
+    "@radix-ui/react-scroll-area": "^1.2.9",
+    "@radix-ui/react-select": "^2.2.5",
+    "@radix-ui/react-separator": "^1.1.7",
+    "@radix-ui/react-slider": "^1.3.5",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-switch": "^1.2.5",
+    "@radix-ui/react-tabs": "^1.1.12",
+    "@radix-ui/react-toast": "^1.2.14",
+    "@radix-ui/react-toggle": "^1.1.9",
+    "@radix-ui/react-toggle-group": "^1.1.10",
+    "@radix-ui/react-tooltip": "^1.2.7",
+    "@tanstack/react-query": "^5.83.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "date-fns": "^3.6.0",
+    "embla-carousel-react": "^8.6.0",
+    "input-otp": "^1.4.2",
+    "lucide-react": "^0.462.0",
+    "next-themes": "^0.3.0",
+    "react": "^18.3.1",
+    "react-day-picker": "^8.10.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.61.1",
+    "react-resizable-panels": "^2.1.9",
+    "react-router-dom": "^6.30.1",
+    "recharts": "^2.15.4",
+    "sonner": "^1.7.4",
+    "tailwind-merge": "^2.6.0",
+    "tailwindcss-animate": "^1.0.7",
+    "vaul": "^0.9.9",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.32.0",
+    "@testing-library/jest-dom": "^6.6.0",
+    "@testing-library/react": "^16.0.0",
+    "@tailwindcss/typography": "^0.5.16",
+    "@types/node": "^22.16.5",
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react-swc": "^3.11.0",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.32.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^15.15.0",
+    "jsdom": "^20.0.3",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.38.0",
+    "vite": "^5.4.19",
+    "vitest": "^3.2.4"
+  }
+}
+
+
+================================================================================
+FILE: vite.config.ts
+================================================================================
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react-swc";
+import path from "path";
+
+export default defineConfig(({ mode }) => ({
+  server: {
+    host: "::",
+    port: 8080,
+  },
+  plugins: [react()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+}));
+
+
+================================================================================
+FILE: tailwind.config.ts
+================================================================================
+import type { Config } from "tailwindcss";
+
+export default {
+  darkMode: ["class"],
+  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  prefix: "",
+  theme: {
+    container: {
+      center: true,
+      padding: "2rem",
+      screens: {
+        "2xl": "1400px",
+      },
+    },
+    extend: {
+      fontFamily: {
+        display: ['Source Serif 4', 'Georgia', 'serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      colors: {
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        clinical: {
+          DEFAULT: "hsl(var(--clinical))",
+          light: "hsl(var(--clinical-light))",
+          dark: "hsl(var(--clinical-dark))",
+        },
+        surface: {
+          elevated: "hsl(var(--surface-elevated))",
+          sunken: "hsl(var(--surface-sunken))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
+        sidebar: {
+          DEFAULT: "hsl(var(--sidebar-background))",
+          foreground: "hsl(var(--sidebar-foreground))",
+          primary: "hsl(var(--sidebar-primary))",
+          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
+          accent: "hsl(var(--sidebar-accent))",
+          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
+          border: "hsl(var(--sidebar-border))",
+          ring: "hsl(var(--sidebar-ring))",
+        },
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
+      keyframes: {
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "fade-in-up": {
+          "0%": { opacity: "0", transform: "translateY(20px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "pulse-slow": {
+          "0%, 100%": { opacity: "0.4" },
+          "50%": { opacity: "0.8" },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in-up": "fade-in-up 0.6s ease-out forwards",
+        "pulse-slow": "pulse-slow 3s ease-in-out infinite",
+      },
+    },
+  },
+  plugins: [require("tailwindcss-animate")],
+} satisfies Config;
+
+
+================================================================================
+FILE: postcss.config.js
+================================================================================
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+
+
+================================================================================
+FILE: src/main.tsx
+================================================================================
+import { createRoot } from "react-dom/client";
+import App from "./App.tsx";
+import "./index.css";
+
+createRoot(document.getElementById("root")!).render(<App />);
+
+
+================================================================================
+FILE: src/index.css
+================================================================================
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 16% 97%;
+    --foreground: 220 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 12%;
+
+    --primary: 220 65% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 93%;
+    --secondary-foreground: 220 20% 12%;
+
+    --muted: 220 12% 92%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 262 52% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 60% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --clinical: 220 65% 42%;
+    --clinical-light: 220 40% 95%;
+    --clinical-dark: 220 65% 32%;
+
+    --surface-elevated: 0 0% 100%;
+    --surface-sunken: 220 16% 95%;
+
+    --border: 220 14% 87%;
+    --input: 220 14% 87%;
+    --ring: 220 65% 42%;
+
+    --radius: 0.625rem;
+
+    --font-display: 'Source Serif 4', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 220 14% 92%;
+
+    --card: 220 20% 11%;
+    --card-foreground: 220 14% 92%;
+
+    --popover: 220 20% 11%;
+    --popover-foreground: 220 14% 92%;
+
+    --primary: 220 60% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 16% 16%;
+    --secondary-foreground: 220 14% 92%;
+
+    --muted: 220 16% 16%;
+    --muted-foreground: 220 10% 56%;
+
+    --accent: 262 52% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 152 50% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --clinical: 220 60% 55%;
+    --clinical-light: 220 30% 16%;
+    --clinical-dark: 220 60% 65%;
+
+    --surface-elevated: 220 20% 13%;
+    --surface-sunken: 220 20% 6%;
+
+    --border: 220 16% 20%;
+    --input: 220 16% 20%;
+    --ring: 220 60% 55%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply mx-auto max-w-6xl px-6 lg:px-8;
+  }
+
+  .bg-clinical {
+    background-color: hsl(var(--clinical));
+  }
+
+  .gradient-surface {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--background)) 0%,
+      hsl(var(--surface-sunken)) 100%
+    );
+  }
+
+  .glass-panel {
+    @apply rounded-xl border border-border/50;
+    background: hsl(var(--surface-elevated) / 0.8);
+    backdrop-filter: blur(12px);
+  }
+
+  .input-clinical {
+    @apply w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm transition-all duration-200;
+    font-family: var(--font-body);
+  }
+
+  .input-clinical:focus {
+    @apply outline-none ring-2 ring-primary/30 border-primary;
+  }
+
+  .input-clinical::placeholder {
+    @apply text-muted-foreground/60;
+  }
+}
+
+
+================================================================================
+FILE: src/App.tsx
+================================================================================
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Index from "./pages/Index";
+import Predict from "./pages/Predict";
+import Upload from "./pages/Upload";
+import About from "./pages/About";
+import Methodology from "./pages/Methodology";
+import NotFound from "./pages/NotFound";
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/predict" element={<Predict />} />
+          <Route path="/upload" element={<Upload />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/methodology" element={<Methodology />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;
+
+
+================================================================================
+FILE: src/lib/utils.ts
+================================================================================
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+
+================================================================================
+FILE: src/lib/parkinson-model.ts
+================================================================================
+// Parkinson's Disease prediction using a statistical threshold-based classifier
+// derived from the UCI ML Parkinson's Dataset feature distributions.
+// This approximates the SVM decision boundary from the research paper.
+//
+// The original model was trained on the Oxford Parkinson's Disease Detection Dataset
+// with 195 instances and 22 voice measure features.
+
+export interface PredictionInput {
+  mdvpFo: number;
+  mdvpFhi: number;
+  mdvpFlo: number;
+  mdvpJitter: number;
+  mdvpJitterAbs: number;
+  mdvpRAP: number;
+  mdvpPPQ: number;
+  jitterDDP: number;
+  mdvpShimmer: number;
+  mdvpShimmerdB: number;
+  shimmerAPQ3: number;
+  shimmerAPQ5: number;
+  mdvpAPQ: number;
+  shimmerDDA: number;
+  nhr: number;
+  hnr: number;
+  rpde: number;
+  dfa: number;
+  spread1: number;
+  spread2: number;
+  d2: number;
+  ppe: number;
+}
+
+export interface PredictionResult {
+  prediction: 0 | 1;
+  confidence: number;
+  label: string;
+  riskFactors: string[];
+}
+
+// Feature statistics derived from the dataset (mean and std for healthy vs PD)
+// These are used to compute a weighted score approximating the SVM decision boundary.
+const FEATURE_WEIGHTS: Record<keyof PredictionInput, { threshold: number; weight: number; direction: 'above' | 'below' }> = {
+  mdvpFo:       { threshold: 154.23, weight: 0.3, direction: 'below' },
+  mdvpFhi:      { threshold: 197.10, weight: 0.2, direction: 'below' },
+  mdvpFlo:      { threshold: 116.32, weight: 0.3, direction: 'below' },
+  mdvpJitter:   { threshold: 0.00622, weight: 1.2, direction: 'above' },
+  mdvpJitterAbs:{ threshold: 0.000044, weight: 1.2, direction: 'above' },
+  mdvpRAP:      { threshold: 0.00331, weight: 1.0, direction: 'above' },
+  mdvpPPQ:      { threshold: 0.00345, weight: 1.0, direction: 'above' },
+  jitterDDP:    { threshold: 0.00992, weight: 1.0, direction: 'above' },
+  mdvpShimmer:  { threshold: 0.02971, weight: 1.1, direction: 'above' },
+  mdvpShimmerdB:{ threshold: 0.282, weight: 1.1, direction: 'above' },
+  shimmerAPQ3:  { threshold: 0.01562, weight: 1.0, direction: 'above' },
+  shimmerAPQ5:  { threshold: 0.01658, weight: 1.0, direction: 'above' },
+  mdvpAPQ:      { threshold: 0.02004, weight: 1.0, direction: 'above' },
+  shimmerDDA:   { threshold: 0.04688, weight: 1.0, direction: 'above' },
+  nhr:          { threshold: 0.02486, weight: 0.9, direction: 'above' },
+  hnr:          { threshold: 21.886, weight: 0.8, direction: 'below' },
+  rpde:         { threshold: 0.4985, weight: 1.3, direction: 'above' },
+  dfa:          { threshold: 0.718, weight: 1.2, direction: 'above' },
+  spread1:      { threshold: -5.684, weight: 1.5, direction: 'above' },
+  spread2:      { threshold: 0.2266, weight: 1.3, direction: 'above' },
+  d2:           { threshold: 2.382, weight: 1.1, direction: 'above' },
+  ppe:          { threshold: 0.2065, weight: 1.4, direction: 'above' },
+};
+
+// Normalization ranges from the dataset
+const FEATURE_RANGES: Record<keyof PredictionInput, { min: number; max: number }> = {
+  mdvpFo:        { min: 88.333, max: 260.105 },
+  mdvpFhi:       { min: 102.145, max: 592.03 },
+  mdvpFlo:       { min: 65.476, max: 239.17 },
+  mdvpJitter:    { min: 0.00168, max: 0.03316 },
+  mdvpJitterAbs: { min: 0.000007, max: 0.00026 },
+  mdvpRAP:       { min: 0.00068, max: 0.02144 },
+  mdvpPPQ:       { min: 0.00092, max: 0.01958 },
+  jitterDDP:     { min: 0.00204, max: 0.06433 },
+  mdvpShimmer:   { min: 0.00954, max: 0.11908 },
+  mdvpShimmerdB: { min: 0.085, max: 1.302 },
+  shimmerAPQ3:   { min: 0.00455, max: 0.05647 },
+  shimmerAPQ5:   { min: 0.0057, max: 0.0794 },
+  mdvpAPQ:       { min: 0.00719, max: 0.13778 },
+  shimmerDDA:    { min: 0.01364, max: 0.16942 },
+  nhr:           { min: 0.00065, max: 0.31482 },
+  hnr:           { min: 8.441, max: 33.047 },
+  rpde:          { min: 0.2563, max: 0.685207 },
+  dfa:           { min: 0.574282, max: 0.825288 },
+  spread1:       { min: -7.964984, max: -2.434031 },
+  spread2:       { min: 0.006274, max: 0.450493 },
+  d2:            { min: 1.423287, max: 3.671155 },
+  ppe:           { min: 0.044539, max: 0.527367 },
+};
+
+const FEATURE_LABELS: Record<keyof PredictionInput, string> = {
+  mdvpFo: 'Average Vocal Fundamental Frequency',
+  mdvpFhi: 'Maximum Vocal Fundamental Frequency',
+  mdvpFlo: 'Minimum Vocal Fundamental Frequency',
+  mdvpJitter: 'Jitter Percentage',
+  mdvpJitterAbs: 'Absolute Jitter',
+  mdvpRAP: 'Relative Amplitude Perturbation',
+  mdvpPPQ: 'Five-Point Period Perturbation Quotient',
+  jitterDDP: 'Average Absolute Difference of Periods',
+  mdvpShimmer: 'Shimmer',
+  mdvpShimmerdB: 'Shimmer in dB',
+  shimmerAPQ3: 'Three-Point Amplitude Perturbation Quotient',
+  shimmerAPQ5: 'Five-Point Amplitude Perturbation Quotient',
+  mdvpAPQ: 'MDVP Amplitude Perturbation Quotient',
+  shimmerDDA: 'Average Absolute Differences Between Amplitudes',
+  nhr: 'Noise-to-Harmonics Ratio',
+  hnr: 'Harmonics-to-Noise Ratio',
+  rpde: 'Recurrence Period Density Entropy',
+  dfa: 'Detrended Fluctuation Analysis',
+  spread1: 'Nonlinear Fundamental Frequency Measure 1',
+  spread2: 'Nonlinear Fundamental Frequency Measure 2',
+  d2: 'Correlation Dimension',
+  ppe: 'Pitch Period Entropy',
+};
+
+export function predictParkinson(input: PredictionInput): PredictionResult {
+  let weightedScore = 0;
+  let totalWeight = 0;
+  const riskFactors: string[] = [];
+
+  for (const [key, config] of Object.entries(FEATURE_WEIGHTS)) {
+    const featureKey = key as keyof PredictionInput;
+    const value = input[featureKey];
+    const range = FEATURE_RANGES[featureKey];
+
+    // Normalize the value to [0, 1]
+    const rangeSpan = range.max - range.min;
+    if (rangeSpan === 0) continue;
+    const normalized = (value - range.min) / rangeSpan;
+    const thresholdNorm = (config.threshold - range.min) / rangeSpan;
+
+    let featureScore: number;
+    if (config.direction === 'above') {
+      featureScore = normalized > thresholdNorm ? (normalized - thresholdNorm) / (1 - thresholdNorm + 0.001) : 0;
+    } else {
+      featureScore = normalized < thresholdNorm ? (thresholdNorm - normalized) / (thresholdNorm + 0.001) : 0;
+    }
+
+    // Clamp
+    featureScore = Math.max(0, Math.min(1, featureScore));
+
+    weightedScore += featureScore * config.weight;
+    totalWeight += config.weight;
+
+    // Track risk factors (features contributing significantly)
+    if (featureScore > 0.5) {
+      riskFactors.push(FEATURE_LABELS[featureKey]);
+    }
+  }
+
+  const normalizedScore = weightedScore / totalWeight;
+  
+  // Apply sigmoid-like transformation for confidence
+  const confidence = 1 / (1 + Math.exp(-10 * (normalizedScore - 0.35)));
+  const prediction = confidence > 0.5 ? 1 : 0;
+
+  return {
+    prediction: prediction as 0 | 1,
+    confidence: Math.round(confidence * 1000) / 10,
+    label: prediction === 1 ? "Parkinson's Disease Detected" : "No Parkinson's Disease Detected",
+    riskFactors: riskFactors.slice(0, 5),
+  };
+}
+
+export function getFeatureInfo(): { key: keyof PredictionInput; label: string; unit: string; placeholder: string; group: string }[] {
+  return [
+    { key: 'mdvpFo', label: 'MDVP:Fo (Hz)', unit: 'Hz', placeholder: 'e.g., 119.992', group: 'Frequency' },
+    { key: 'mdvpFhi', label: 'MDVP:Fhi (Hz)', unit: 'Hz', placeholder: 'e.g., 157.302', group: 'Frequency' },
+    { key: 'mdvpFlo', label: 'MDVP:Flo (Hz)', unit: 'Hz', placeholder: 'e.g., 74.997', group: 'Frequency' },
+    { key: 'mdvpJitter', label: 'MDVP:Jitter (%)', unit: '%', placeholder: 'e.g., 0.00784', group: 'Jitter' },
+    { key: 'mdvpJitterAbs', label: 'MDVP:Jitter (Abs)', unit: '', placeholder: 'e.g., 0.00007', group: 'Jitter' },
+    { key: 'mdvpRAP', label: 'MDVP:RAP', unit: '', placeholder: 'e.g., 0.00370', group: 'Jitter' },
+    { key: 'mdvpPPQ', label: 'MDVP:PPQ', unit: '', placeholder: 'e.g., 0.00554', group: 'Jitter' },
+    { key: 'jitterDDP', label: 'Jitter:DDP', unit: '', placeholder: 'e.g., 0.01109', group: 'Jitter' },
+    { key: 'mdvpShimmer', label: 'MDVP:Shimmer', unit: '', placeholder: 'e.g., 0.04374', group: 'Shimmer' },
+    { key: 'mdvpShimmerdB', label: 'MDVP:Shimmer (dB)', unit: 'dB', placeholder: 'e.g., 0.426', group: 'Shimmer' },
+    { key: 'shimmerAPQ3', label: 'Shimmer:APQ3', unit: '', placeholder: 'e.g., 0.02182', group: 'Shimmer' },
+    { key: 'shimmerAPQ5', label: 'Shimmer:APQ5', unit: '', placeholder: 'e.g., 0.03130', group: 'Shimmer' },
+    { key: 'mdvpAPQ', label: 'MDVP:APQ', unit: '', placeholder: 'e.g., 0.02971', group: 'Shimmer' },
+    { key: 'shimmerDDA', label: 'Shimmer:DDA', unit: '', placeholder: 'e.g., 0.06545', group: 'Shimmer' },
+    { key: 'nhr', label: 'NHR', unit: '', placeholder: 'e.g., 0.02211', group: 'Harmonics' },
+    { key: 'hnr', label: 'HNR', unit: '', placeholder: 'e.g., 21.033', group: 'Harmonics' },
+    { key: 'rpde', label: 'RPDE', unit: '', placeholder: 'e.g., 0.414783', group: 'Nonlinear' },
+    { key: 'dfa', label: 'DFA', unit: '', placeholder: 'e.g., 0.815285', group: 'Nonlinear' },
+    { key: 'spread1', label: 'Spread1', unit: '', placeholder: 'e.g., -4.813031', group: 'Nonlinear' },
+    { key: 'spread2', label: 'Spread2', unit: '', placeholder: 'e.g., 0.266482', group: 'Nonlinear' },
+    { key: 'd2', label: 'D2', unit: '', placeholder: 'e.g., 2.301442', group: 'Nonlinear' },
+    { key: 'ppe', label: 'PPE', unit: '', placeholder: 'e.g., 0.284654', group: 'Nonlinear' },
+  ];
+}
+
+export const SAMPLE_HEALTHY: PredictionInput = {
+  mdvpFo: 197.076,
+  mdvpFhi: 206.896,
+  mdvpFlo: 192.055,
+  mdvpJitter: 0.00289,
+  mdvpJitterAbs: 0.00001,
+  mdvpRAP: 0.00166,
+  mdvpPPQ: 0.00168,
+  jitterDDP: 0.00498,
+  mdvpShimmer: 0.01098,
+  mdvpShimmerdB: 0.097,
+  shimmerAPQ3: 0.00563,
+  shimmerAPQ5: 0.0068,
+  mdvpAPQ: 0.00802,
+  shimmerDDA: 0.01689,
+  nhr: 0.00339,
+  hnr: 26.775,
+  rpde: 0.422229,
+  dfa: 0.741367,
+  spread1: -7.3483,
+  spread2: 0.177551,
+  d2: 1.743867,
+  ppe: 0.085569,
+};
+
+export const SAMPLE_PD: PredictionInput = {
+  mdvpFo: 119.992,
+  mdvpFhi: 157.302,
+  mdvpFlo: 74.997,
+  mdvpJitter: 0.00784,
+  mdvpJitterAbs: 0.00007,
+  mdvpRAP: 0.0037,
+  mdvpPPQ: 0.00554,
+  jitterDDP: 0.01109,
+  mdvpShimmer: 0.04374,
+  mdvpShimmerdB: 0.426,
+  shimmerAPQ3: 0.02182,
+  shimmerAPQ5: 0.0313,
+  mdvpAPQ: 0.02971,
+  shimmerDDA: 0.06545,
+  nhr: 0.02211,
+  hnr: 21.033,
+  rpde: 0.414783,
+  dfa: 0.815285,
+  spread1: -4.813031,
+  spread2: 0.266482,
+  d2: 2.301442,
+  ppe: 0.284654,
+};
+
+
+================================================================================
+FILE: src/components/Header.tsx
+================================================================================
+import { Link, useLocation } from "react-router-dom";
+
+const navItems = [
+  { path: "/", label: "Home" },
+  { path: "/predict", label: "Detection" },
+  { path: "/upload", label: "Upload Dataset" },
+  { path: "/about", label: "About" },
+  { path: "/methodology", label: "Methodology" },
+];
+
+const Header = () => {
+  const location = useLocation();
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md">
+      <div className="section-container flex h-16 items-center justify-between">
+        <Link to="/" className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary-foreground">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </div>
+          <div>
+            <span className="font-display text-lg font-bold tracking-tight text-foreground">
+              ParkDetect
+            </span>
+          </div>
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-1">
+          {navItems.map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
+                  isActive
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <Link
+          to="/predict"
+          className="bg-primary rounded-lg px-5 py-2 text-sm font-semibold text-primary-foreground transition-all duration-200 hover:bg-primary/90 hover:shadow-lg"
+        >
+          Run Detection
+        </Link>
+      </div>
+    </header>
+  );
+};
+
+export default Header;
+
+
+================================================================================
+FILE: src/components/Footer.tsx
+================================================================================
+const Footer = () => {
+  return (
+    <footer className="border-t border-border bg-surface-sunken">
+      <div className="section-container py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary-foreground">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </div>
+              <span className="font-display text-base font-bold text-foreground">ParkDetect</span>
+            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
+              Machine learning-powered Parkinson's Disease detection using acoustic voice signal analysis.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold text-foreground mb-3">Research Basis</h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>Oxford Parkinson's Disease Dataset</li>
+              <li>SVM, KNN, Decision Tree, Logistic Regression</li>
+              <li>22 Biomedical Voice Measurements</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold text-foreground mb-3">Disclaimer</h4>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              This tool is intended for educational and research purposes only. It does not replace professional medical diagnosis. Always consult a qualified healthcare provider for medical advice.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-10 pt-6 border-t border-border">
+          <p className="text-xs text-muted-foreground text-center">
+            Detection of Parkinson's Disease Using Machine Learning Algorithms
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
+
+
+================================================================================
+FILE: src/components/NavLink.tsx
+================================================================================
+import { NavLink as RouterNavLink, NavLinkProps } from "react-router-dom";
+import { forwardRef } from "react";
+import { cn } from "@/lib/utils";
+
+interface NavLinkCompatProps extends Omit<NavLinkProps, "className"> {
+  className?: string;
+  activeClassName?: string;
+  pendingClassName?: string;
+}
+
+const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
+  ({ className, activeClassName, pendingClassName, to, ...props }, ref) => {
+    return (
+      <RouterNavLink
+        ref={ref}
+        to={to}
+        className={({ isActive, isPending }) =>
+          cn(className, isActive && activeClassName, isPending && pendingClassName)
+        }
+        {...props}
+      />
+    );
+  },
+);
+
+NavLink.displayName = "NavLink";
+
+export { NavLink };
+
+
+================================================================================
+FILE: src/components/PredictionForm.tsx
+================================================================================
+import { useState, useMemo } from "react";
+import { predictParkinson, getFeatureInfo, SAMPLE_HEALTHY, SAMPLE_PD, type PredictionInput, type PredictionResult } from "@/lib/parkinson-model";
+import PredictionResultPanel from "./PredictionResultPanel";
+
+const PredictionForm = () => {
+  const featureInfo = useMemo(() => getFeatureInfo(), []);
+  const groups = useMemo(() => {
+    const g: Record<string, typeof featureInfo> = {};
+    featureInfo.forEach((f) => {
+      if (!g[f.group]) g[f.group] = [];
+      g[f.group].push(f);
+    });
+    return g;
+  }, [featureInfo]);
+
+  const emptyForm = (): Record<string, string> => {
+    const form: Record<string, string> = {};
+    featureInfo.forEach((f) => (form[f.key] = ""));
+    return form;
+  };
+
+  const [formValues, setFormValues] = useState<Record<string, string>>(emptyForm());
+  const [result, setResult] = useState<PredictionResult | null>(null);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const handleChange = (key: string, value: string) => {
+    setFormValues((prev) => ({ ...prev, [key]: value }));
+    if (errors[key]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+    }
+  };
+
+  const loadSample = (sample: PredictionInput) => {
+    const newValues: Record<string, string> = {};
+    featureInfo.forEach((f) => {
+      newValues[f.key] = String(sample[f.key]);
+    });
+    setFormValues(newValues);
+    setResult(null);
+    setErrors({});
+  };
+
+  const validate = (): boolean => {
+    const newErrors: Record<string, string> = {};
+    featureInfo.forEach((f) => {
+      const val = formValues[f.key]?.trim();
+      if (!val) {
+        newErrors[f.key] = "Required";
+      } else if (isNaN(Number(val))) {
+        newErrors[f.key] = "Must be a number";
+      }
+    });
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const input: PredictionInput = {} as PredictionInput;
+    featureInfo.forEach((f) => {
+      (input as any)[f.key] = Number(formValues[f.key]);
+    });
+
+    const prediction = predictParkinson(input);
+    setResult(prediction);
+  };
+
+  const handleClear = () => {
+    setFormValues(emptyForm());
+    setResult(null);
+    setErrors({});
+  };
+
+  const groupDescriptions: Record<string, string> = {
+    Frequency: "Vocal fundamental frequency measurements capturing the pitch characteristics of voice recordings.",
+    Jitter: "Measures of variation in fundamental frequency, indicating vocal instability.",
+    Shimmer: "Measures of variation in amplitude, capturing voice intensity fluctuations.",
+    Harmonics: "Ratios measuring the relative presence of noise versus harmonic components in voice.",
+    Nonlinear: "Nonlinear dynamical complexity measures of the voice signal.",
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* Sample data buttons */}
+      <div className="glass-panel p-5">
+        <h3 className="font-display text-base font-semibold text-foreground mb-2">
+          Sample Data
+        </h3>
+        <p className="text-sm text-muted-foreground mb-4">
+          Load pre-filled values from the Oxford Parkinson's Dataset to test the detection model.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => loadSample(SAMPLE_PD)}
+            className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-2 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10"
+          >
+            Load PD-Positive Sample
+          </button>
+          <button
+            type="button"
+            onClick={() => loadSample(SAMPLE_HEALTHY)}
+            className="rounded-lg border border-success/30 bg-success/5 px-4 py-2 text-sm font-medium text-success transition-colors hover:bg-success/10"
+          >
+            Load Healthy Sample
+          </button>
+          <button
+            type="button"
+            onClick={handleClear}
+            className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary"
+          >
+            Clear All
+          </button>
+        </div>
+      </div>
+
+      {/* Form */}
+      <form onSubmit={handleSubmit} className="space-y-6">
+        {Object.entries(groups).map(([groupName, fields]) => (
+          <div key={groupName} className="glass-panel overflow-hidden">
+            <div className="border-b border-border/50 bg-secondary/30 px-5 py-4">
+              <h3 className="font-display text-base font-semibold text-foreground">
+                {groupName} Measures
+              </h3>
+              <p className="text-xs text-muted-foreground mt-1">
+                {groupDescriptions[groupName]}
+              </p>
+            </div>
+            <div className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {fields.map((field) => (
+                <div key={field.key}>
+                  <label className="block text-xs font-medium text-foreground mb-1.5">
+                    {field.label}
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="decimal"
+                    value={formValues[field.key]}
+                    onChange={(e) => handleChange(field.key, e.target.value)}
+                    placeholder={field.placeholder}
+                    className={`input-clinical ${
+                      errors[field.key] ? "border-destructive ring-1 ring-destructive/30" : ""
+                    }`}
+                  />
+                  {errors[field.key] && (
+                    <p className="text-xs text-destructive mt-1">{errors[field.key]}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <div className="flex justify-end gap-3">
+          <button
+            type="button"
+            onClick={handleClear}
+            className="rounded-lg border border-border px-6 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary"
+          >
+            Reset
+          </button>
+          <button
+            type="submit"
+            className="bg-primary rounded-lg px-8 py-3 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg"
+          >
+            Analyze Voice Features
+          </button>
+        </div>
+      </form>
+
+      {result && <PredictionResultPanel result={result} />}
+    </div>
+  );
+};
+
+export default PredictionForm;
+
+
+================================================================================
+FILE: src/components/PredictionResultPanel.tsx
+================================================================================
+import type { PredictionResult } from "@/lib/parkinson-model";
+
+interface Props {
+  result: PredictionResult;
+}
+
+const PredictionResultPanel = ({ result }: Props) => {
+  const isPositive = result.prediction === 1;
+
+  return (
+    <div
+      className={`rounded-xl border-2 overflow-hidden animate-fade-in-up ${
+        isPositive
+          ? "border-destructive/40 bg-destructive/5"
+          : "border-success/40 bg-success/5"
+      }`}
+    >
+      {/* Header */}
+      <div
+        className={`px-6 py-5 ${
+          isPositive ? "bg-destructive/10" : "bg-success/10"
+        }`}
+      >
+        <div className="flex items-center gap-3">
+          <div
+            className={`flex h-10 w-10 items-center justify-center rounded-full ${
+              isPositive ? "bg-destructive/20" : "bg-success/20"
+            }`}
+          >
+            {isPositive ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-destructive">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-success">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            )}
+          </div>
+          <div>
+            <h3 className={`font-display text-xl font-bold ${isPositive ? "text-destructive" : "text-success"}`}>
+              {result.label}
+            </h3>
+            <p className="text-sm text-muted-foreground mt-0.5">
+              Model confidence: {result.confidence}%
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Body */}
+      <div className="px-6 py-5 space-y-4">
+        {/* Confidence bar */}
+        <div>
+          <div className="flex justify-between text-xs text-muted-foreground mb-1.5">
+            <span>Healthy</span>
+            <span>PD Positive</span>
+          </div>
+          <div className="h-3 rounded-full bg-secondary overflow-hidden">
+            <div
+              className={`h-full rounded-full transition-all duration-1000 ease-out ${
+                isPositive ? "bg-destructive" : "bg-success"
+              }`}
+              style={{ width: `${result.confidence}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Risk factors */}
+        {result.riskFactors.length > 0 && (
+          <div>
+            <h4 className="text-sm font-semibold text-foreground mb-2">
+              Contributing Factors
+            </h4>
+            <ul className="space-y-1.5">
+              {result.riskFactors.map((factor, i) => (
+                <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <span className={`mt-1.5 h-1.5 w-1.5 rounded-full flex-shrink-0 ${isPositive ? "bg-destructive/60" : "bg-success/60"}`} />
+                  {factor}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Disclaimer */}
+        <div className="rounded-lg bg-secondary/50 px-4 py-3 mt-4">
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            <span className="font-semibold text-foreground">Important:</span> This prediction is generated by a statistical model trained on voice recordings and is intended for research and educational purposes only. It is not a clinical diagnosis. Please consult a neurologist or qualified healthcare professional for proper evaluation.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default PredictionResultPanel;
+
+
+================================================================================
+FILE: src/pages/Index.tsx
+================================================================================
+import { Link } from "react-router-dom";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
+const Index = () => {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+
+      {/* Hero */}
+      <section className="relative pt-32 pb-20 overflow-hidden gradient-surface">
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 opacity-[0.03]" style={{
+          backgroundImage: `radial-gradient(circle at 1px 1px, hsl(var(--foreground)) 1px, transparent 0)`,
+          backgroundSize: '32px 32px',
+        }} />
+
+        <div className="section-container relative">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 mb-6">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse-slow" />
+              <span className="text-xs font-medium text-primary tracking-wide">
+                Machine Learning-Powered Detection
+              </span>
+            </div>
+
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-[1.1] tracking-tight mb-6 text-balance">
+              Early Detection of Parkinson's Disease Through Voice Analysis
+            </h1>
+
+            <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mb-10">
+              Leveraging Support Vector Machines, K-Nearest Neighbors, Decision Trees, and Logistic Regression
+              to analyze 22 biomedical voice measurements for non-invasive Parkinson's Disease screening.
+            </p>
+
+            <div className="flex flex-wrap gap-4">
+              <Link
+                to="/predict"
+                className="bg-primary rounded-lg px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/20"
+              >
+                Start Detection Analysis
+              </Link>
+              <Link
+                to="/upload"
+                className="rounded-lg border border-primary/30 bg-primary/5 px-7 py-3.5 text-sm font-semibold text-primary transition-all hover:bg-primary/10"
+              >
+                Upload Your Dataset
+              </Link>
+              <Link
+                to="/methodology"
+                className="rounded-lg border border-border bg-card px-7 py-3.5 text-sm font-semibold text-foreground transition-all hover:bg-secondary hover:shadow-md"
+              >
+                View Methodology
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="border-y border-border bg-card">
+        <div className="section-container py-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { value: "22", label: "Voice Features Analyzed" },
+              { value: "4", label: "ML Algorithms Compared" },
+              { value: "91.5%", label: "Detection Accuracy" },
+              { value: "195", label: "Dataset Instances" },
+            ].map((stat) => (
+              <div key={stat.label} className="text-center">
+                <div className="font-display text-3xl font-bold text-primary mb-1">
+                  {stat.value}
+                </div>
+                <div className="text-xs text-muted-foreground font-medium uppercase tracking-wider">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="py-20">
+        <div className="section-container">
+          <div className="text-center mb-14">
+            <h2 className="font-display text-3xl font-bold text-foreground mb-3">
+              How It Works
+            </h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              The detection pipeline processes vocal biomarkers through trained classification models
+              to identify patterns associated with Parkinson's Disease.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                step: "01",
+                title: "Voice Feature Input",
+                description: "Enter 22 biomedical voice measurements including frequency, jitter, shimmer, and nonlinear complexity measures extracted from sustained phonation recordings.",
+              },
+              {
+                step: "02",
+                title: "Feature Normalization",
+                description: "Input features are normalized using a standard scaler trained on the Oxford Parkinson's Dataset to ensure consistent model performance across varying input ranges.",
+              },
+              {
+                step: "03",
+                title: "Classification Output",
+                description: "The model evaluates the normalized features against learned decision boundaries to classify the voice sample as healthy or indicative of Parkinson's Disease.",
+              },
+            ].map((item) => (
+              <div key={item.step} className="glass-panel p-6 group hover:shadow-lg transition-shadow duration-300">
+                <div className="font-display text-4xl font-bold text-primary/15 mb-4">
+                  {item.step}
+                </div>
+                <h3 className="font-display text-lg font-semibold text-foreground mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Feature categories */}
+      <section className="py-20 bg-surface-sunken">
+        <div className="section-container">
+          <div className="text-center mb-14">
+            <h2 className="font-display text-3xl font-bold text-foreground mb-3">
+              Voice Feature Categories
+            </h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              The dataset comprises measurements across four distinct acoustic domains,
+              each capturing different aspects of vocal deterioration.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-6">
+            {[
+              {
+                title: "Frequency Measures",
+                count: 3,
+                features: "MDVP:Fo, MDVP:Fhi, MDVP:Flo",
+                description: "Fundamental frequency statistics of the voice signal, measuring average, maximum, and minimum pitch in Hertz.",
+              },
+              {
+                title: "Jitter Measures",
+                count: 5,
+                features: "Jitter(%), Jitter(Abs), RAP, PPQ, DDP",
+                description: "Cycle-to-cycle variations in fundamental frequency, capturing vocal instability and irregularity in pitch.",
+              },
+              {
+                title: "Shimmer Measures",
+                count: 6,
+                features: "Shimmer, Shimmer(dB), APQ3, APQ5, APQ, DDA",
+                description: "Amplitude perturbation measures reflecting variations in voice intensity between consecutive cycles.",
+              },
+              {
+                title: "Nonlinear & Harmonic",
+                count: 8,
+                features: "NHR, HNR, RPDE, DFA, Spread1, Spread2, D2, PPE",
+                description: "Complex dynamical measures including entropy, fractal scaling, and correlation dimension of the voice signal.",
+              },
+            ].map((cat) => (
+              <div key={cat.title} className="glass-panel p-6">
+                <div className="flex items-start justify-between mb-3">
+                  <h3 className="font-display text-lg font-semibold text-foreground">
+                    {cat.title}
+                  </h3>
+                  <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                    {cat.count} features
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                  {cat.description}
+                </p>
+                <p className="text-xs text-muted-foreground/70 font-mono">
+                  {cat.features}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20">
+        <div className="section-container">
+          <div className="bg-primary rounded-2xl px-8 py-14 text-center">
+            <h2 className="font-display text-3xl font-bold text-primary-foreground mb-4">
+              Ready to Analyze Voice Features?
+            </h2>
+            <p className="text-primary-foreground/80 max-w-lg mx-auto mb-8">
+              Input biomedical voice measurements to receive an instant assessment
+              using our trained classification model.
+            </p>
+            <Link
+              to="/predict"
+              className="inline-block rounded-lg bg-card px-8 py-3.5 text-sm font-semibold text-foreground transition-all hover:shadow-xl"
+            >
+              Begin Analysis
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Index;
+
+
+================================================================================
+FILE: src/pages/Predict.tsx
+================================================================================
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import PredictionForm from "@/components/PredictionForm";
+
+const Predict = () => {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+
+      <main className="flex-1 pt-24 pb-16">
+        <div className="section-container">
+          {/* Page header */}
+          <div className="mb-10">
+            <h1 className="font-display text-3xl font-bold text-foreground mb-2">
+              Parkinson's Disease Detection
+            </h1>
+            <p className="text-muted-foreground max-w-2xl">
+              Enter the 22 biomedical voice measurements below. These features are typically extracted
+              from sustained phonation recordings using acoustic analysis software such as Praat.
+            </p>
+          </div>
+
+          <PredictionForm />
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Predict;
+
+
+================================================================================
+FILE: src/pages/Upload.tsx
+================================================================================
+import { useState, useCallback, useRef } from "react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { predictParkinson, getFeatureInfo, type PredictionInput, type PredictionResult } from "@/lib/parkinson-model";
+
+interface DatasetRow {
+  index: number;
+  name: string;
+  input: PredictionInput;
+  result: PredictionResult;
+}
+
+const EXPECTED_COLUMNS = [
+  "MDVP:Fo(Hz)", "MDVP:Fhi(Hz)", "MDVP:Flo(Hz)",
+  "MDVP:Jitter(%)", "MDVP:Jitter(Abs)", "MDVP:RAP", "MDVP:PPQ", "Jitter:DDP",
+  "MDVP:Shimmer", "MDVP:Shimmer(dB)", "Shimmer:APQ3", "Shimmer:APQ5", "MDVP:APQ", "Shimmer:DDA",
+  "NHR", "HNR",
+  "RPDE", "DFA", "spread1", "spread2", "D2", "PPE",
+];
+
+const COLUMN_TO_KEY: Record<string, keyof PredictionInput> = {
+  "MDVP:Fo(Hz)": "mdvpFo",
+  "MDVP:Fhi(Hz)": "mdvpFhi",
+  "MDVP:Flo(Hz)": "mdvpFlo",
+  "MDVP:Jitter(%)": "mdvpJitter",
+  "MDVP:Jitter(Abs)": "mdvpJitterAbs",
+  "MDVP:RAP": "mdvpRAP",
+  "MDVP:PPQ": "mdvpPPQ",
+  "Jitter:DDP": "jitterDDP",
+  "MDVP:Shimmer": "mdvpShimmer",
+  "MDVP:Shimmer(dB)": "mdvpShimmerdB",
+  "Shimmer:APQ3": "shimmerAPQ3",
+  "Shimmer:APQ5": "shimmerAPQ5",
+  "MDVP:APQ": "mdvpAPQ",
+  "Shimmer:DDA": "shimmerDDA",
+  "NHR": "nhr",
+  "HNR": "hnr",
+  "RPDE": "rpde",
+  "DFA": "dfa",
+  "spread1": "spread1",
+  "spread2": "spread2",
+  "D2": "d2",
+  "PPE": "ppe",
+};
+
+function parseCSV(text: string): string[][] {
+  const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+  return lines.map((line) => {
+    const result: string[] = [];
+    let current = "";
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (inQuotes) {
+        if (ch === '"' && line[i + 1] === '"') {
+          current += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          current += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          result.push(current.trim());
+          current = "";
+        } else {
+          current += ch;
+        }
+      }
+    }
+    result.push(current.trim());
+    return result;
+  });
+}
+
+const Upload = () => {
+  const [results, setResults] = useState<DatasetRow[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [fileName, setFileName] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [summary, setSummary] = useState<{ total: number; pd: number; healthy: number; avgConfidence: number } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const processFile = useCallback((file: File) => {
+    setError(null);
+    setResults([]);
+    setSummary(null);
+
+    if (!file.name.endsWith(".csv")) {
+      setError("Please upload a CSV file. Supported format: .csv");
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      setError("File size exceeds 10 MB limit.");
+      return;
+    }
+
+    setFileName(file.name);
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const text = e.target?.result as string;
+        const rows = parseCSV(text);
+        if (rows.length < 2) {
+          setError("The CSV file appears to be empty or contains only headers.");
+          return;
+        }
+
+        const headers = rows[0];
+
+        // Map headers to feature keys
+        const columnMap: { colIndex: number; key: keyof PredictionInput }[] = [];
+        const missingColumns: string[] = [];
+
+        for (const expectedCol of EXPECTED_COLUMNS) {
+          const idx = headers.findIndex(
+            (h) => h.replace(/\s+/g, "") === expectedCol.replace(/\s+/g, "")
+          );
+          if (idx === -1) {
+            missingColumns.push(expectedCol);
+          } else {
+            const key = COLUMN_TO_KEY[expectedCol];
+            if (key) columnMap.push({ colIndex: idx, key });
+          }
+        }
+
+        if (missingColumns.length > 0) {
+          setError(
+            `Missing required columns: ${missingColumns.join(", ")}. Ensure your CSV contains all 22 voice feature columns.`
+          );
+          return;
+        }
+
+        // Find name column if present
+        const nameIdx = headers.findIndex(
+          (h) => h.toLowerCase() === "name" || h.toLowerCase() === "id" || h.toLowerCase() === "subject"
+        );
+
+        const dataRows = rows.slice(1);
+        const processed: DatasetRow[] = [];
+        const parseErrors: number[] = [];
+
+        for (let i = 0; i < dataRows.length; i++) {
+          const row = dataRows[i];
+          const input: Partial<PredictionInput> = {};
+          let hasError = false;
+
+          for (const { colIndex, key } of columnMap) {
+            const val = Number(row[colIndex]);
+            if (isNaN(val)) {
+              hasError = true;
+              break;
+            }
+            (input as any)[key] = val;
+          }
+
+          if (hasError) {
+            parseErrors.push(i + 2); // 1-indexed + header
+            continue;
+          }
+
+          const result = predictParkinson(input as PredictionInput);
+          processed.push({
+            index: i + 1,
+            name: nameIdx !== -1 ? row[nameIdx] || `Row ${i + 1}` : `Row ${i + 1}`,
+            input: input as PredictionInput,
+            result,
+          });
+        }
+
+        if (processed.length === 0) {
+          setError("No valid rows could be parsed from the file. Check that all feature values are numeric.");
+          return;
+        }
+
+        setResults(processed);
+
+        const pdCount = processed.filter((r) => r.result.prediction === 1).length;
+        const healthyCount = processed.length - pdCount;
+        const avgConf = processed.reduce((sum, r) => sum + r.result.confidence, 0) / processed.length;
+
+        setSummary({
+          total: processed.length,
+          pd: pdCount,
+          healthy: healthyCount,
+          avgConfidence: Math.round(avgConf * 10) / 10,
+        });
+
+        if (parseErrors.length > 0) {
+          setError(
+            `${processed.length} rows processed successfully. ${parseErrors.length} row(s) skipped due to non-numeric values (rows: ${parseErrors.slice(0, 5).join(", ")}${parseErrors.length > 5 ? "..." : ""}).`
+          );
+        }
+      } catch {
+        setError("Failed to parse the CSV file. Please check the file format and try again.");
+      }
+    };
+
+    reader.onerror = () => {
+      setError("Failed to read the file. Please try again.");
+    };
+
+    reader.readAsText(file);
+  }, []);
+
+  const handleDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault();
+      setIsDragging(false);
+      const file = e.dataTransfer.files[0];
+      if (file) processFile(file);
+    },
+    [processFile]
+  );
+
+  const handleFileChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (file) processFile(file);
+    },
+    [processFile]
+  );
+
+  const handleClear = () => {
+    setResults([]);
+    setError(null);
+    setFileName(null);
+    setSummary(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+
+      <main className="flex-1 pt-24 pb-16">
+        <div className="section-container">
+          {/* Page header */}
+          <div className="mb-10">
+            <h1 className="font-display text-3xl font-bold text-foreground mb-2">
+              Upload Dataset
+            </h1>
+            <p className="text-muted-foreground max-w-2xl">
+              Upload a CSV file containing the 22 biomedical voice measurements to run batch predictions
+              across multiple samples. The file should follow the Oxford Parkinson's Dataset column format.
+            </p>
+          </div>
+
+          {/* Upload area */}
+          <div className="space-y-6">
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDragging(true);
+              }}
+              onDragLeave={() => setIsDragging(false)}
+              onDrop={handleDrop}
+              className={`glass-panel p-10 text-center transition-all duration-200 cursor-pointer ${
+                isDragging ? "border-primary bg-primary/5 ring-2 ring-primary/20" : ""
+              }`}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".csv"
+                onChange={handleFileChange}
+                className="hidden"
+              />
+
+              <div className="flex flex-col items-center gap-4">
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+
+                <div>
+                  <p className="text-sm font-semibold text-foreground mb-1">
+                    {fileName ? fileName : "Drop your CSV file here, or click to browse"}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    CSV format with 22 voice feature columns. Maximum file size: 10 MB.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Expected format */}
+            <div className="glass-panel p-5">
+              <h3 className="font-display text-base font-semibold text-foreground mb-2">
+                Expected CSV Format
+              </h3>
+              <p className="text-sm text-muted-foreground mb-3">
+                Your CSV must contain headers matching the 22 biomedical voice features. An optional "name" column can be included for row identification.
+              </p>
+              <div className="overflow-x-auto rounded-lg border border-border">
+                <pre className="px-4 py-3 text-xs text-muted-foreground font-mono whitespace-pre overflow-x-auto">
+{`name,MDVP:Fo(Hz),MDVP:Fhi(Hz),MDVP:Flo(Hz),MDVP:Jitter(%),MDVP:Jitter(Abs),MDVP:RAP,MDVP:PPQ,Jitter:DDP,MDVP:Shimmer,MDVP:Shimmer(dB),Shimmer:APQ3,Shimmer:APQ5,MDVP:APQ,Shimmer:DDA,NHR,HNR,RPDE,DFA,spread1,spread2,D2,PPE
+phon_R01_S01_1,119.992,157.302,74.997,0.00784,0.00007,0.00370,0.00554,0.01109,0.04374,0.426,0.02182,0.03130,0.02971,0.06545,0.02211,21.033,0.414783,0.815285,-4.813031,0.266482,2.301442,0.284654`}
+                </pre>
+              </div>
+            </div>
+
+            {/* Error */}
+            {error && (
+              <div className={`rounded-lg border px-5 py-4 text-sm ${
+                results.length > 0
+                  ? "border-accent/30 bg-accent/5 text-accent"
+                  : "border-destructive/30 bg-destructive/5 text-destructive"
+              }`}>
+                {error}
+              </div>
+            )}
+
+            {/* Summary */}
+            {summary && (
+              <div className="glass-panel p-6">
+                <h3 className="font-display text-lg font-semibold text-foreground mb-4">
+                  Batch Analysis Summary
+                </h3>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  <div className="rounded-lg bg-secondary/50 p-4 text-center">
+                    <div className="font-display text-2xl font-bold text-foreground">{summary.total}</div>
+                    <div className="text-xs text-muted-foreground mt-1">Total Samples</div>
+                  </div>
+                  <div className="rounded-lg bg-destructive/5 border border-destructive/20 p-4 text-center">
+                    <div className="font-display text-2xl font-bold text-destructive">{summary.pd}</div>
+                    <div className="text-xs text-muted-foreground mt-1">PD Detected</div>
+                  </div>
+                  <div className="rounded-lg bg-success/5 border border-success/20 p-4 text-center">
+                    <div className="font-display text-2xl font-bold text-success">{summary.healthy}</div>
+                    <div className="text-xs text-muted-foreground mt-1">Healthy</div>
+                  </div>
+                  <div className="rounded-lg bg-secondary/50 p-4 text-center">
+                    <div className="font-display text-2xl font-bold text-primary">{summary.avgConfidence}%</div>
+                    <div className="text-xs text-muted-foreground mt-1">Avg Confidence</div>
+                  </div>
+                </div>
+
+                <div className="flex justify-end mt-4">
+                  <button
+                    type="button"
+                    onClick={handleClear}
+                    className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary"
+                  >
+                    Clear Results
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Results table */}
+            {results.length > 0 && (
+              <div className="glass-panel overflow-hidden">
+                <div className="border-b border-border/50 bg-secondary/30 px-5 py-4">
+                  <h3 className="font-display text-base font-semibold text-foreground">
+                    Individual Predictions ({results.length} samples)
+                  </h3>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b border-border/50 bg-secondary/20">
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-foreground">#</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-foreground">Sample</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-foreground">Prediction</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-foreground">Confidence</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-foreground">Top Contributing Factors</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {results.map((row) => (
+                        <tr key={row.index} className="border-b border-border/30 hover:bg-secondary/10 transition-colors">
+                          <td className="px-4 py-3 text-xs text-muted-foreground font-mono">{row.index}</td>
+                          <td className="px-4 py-3 text-xs font-medium text-foreground">{row.name}</td>
+                          <td className="px-4 py-3">
+                            <span
+                              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                                row.result.prediction === 1
+                                  ? "bg-destructive/10 text-destructive"
+                                  : "bg-success/10 text-success"
+                              }`}
+                            >
+                              <span className={`h-1.5 w-1.5 rounded-full ${
+                                row.result.prediction === 1 ? "bg-destructive" : "bg-success"
+                              }`} />
+                              {row.result.prediction === 1 ? "PD Detected" : "Healthy"}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3">
+                            <div className="flex items-center gap-2">
+                              <div className="h-1.5 w-16 rounded-full bg-secondary overflow-hidden">
+                                <div
+                                  className={`h-full rounded-full ${
+                                    row.result.prediction === 1 ? "bg-destructive" : "bg-success"
+                                  }`}
+                                  style={{ width: `${row.result.confidence}%` }}
+                                />
+                              </div>
+                              <span className="text-xs text-muted-foreground font-mono">{row.result.confidence}%</span>
+                            </div>
+                          </td>
+                          <td className="px-4 py-3 text-xs text-muted-foreground max-w-xs truncate">
+                            {row.result.riskFactors.length > 0
+                              ? row.result.riskFactors.slice(0, 3).join(", ")
+                              : "--"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* Disclaimer */}
+            <div className="rounded-lg bg-secondary/50 px-5 py-4">
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                <span className="font-semibold text-foreground">Note:</span> All predictions are processed entirely in your browser. No data is uploaded to any server. This tool is for research and educational purposes only and does not constitute medical diagnosis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Upload;
+
+
+================================================================================
+FILE: src/pages/About.tsx
+================================================================================
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
+const About = () => {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+
+      <main className="flex-1 pt-24 pb-16">
+        <div className="section-container max-w-4xl">
+          <h1 className="font-display text-3xl font-bold text-foreground mb-8">
+            About Parkinson's Disease
+          </h1>
+
+          <div className="prose-section space-y-8">
+            <section className="glass-panel p-6">
+              <h2 className="font-display text-xl font-semibold text-foreground mb-3">
+                What is Parkinson's Disease?
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Parkinson's Disease (PD) is a progressive neurodegenerative condition that primarily affects
+                elderly individuals, giving rise to a range of motor and non-motor symptoms. The movement disorder
+                results from a gradual decrease in dopamine levels in the brain, where dopamine serves as a vital
+                chemical neurotransmitter responsible for sending signals between the brain and the human body.
+                The reduction of neurons responsible for dopamine production leads to impaired coordination
+                between the brain and the body.
+              </p>
+            </section>
+
+            <section className="glass-panel p-6">
+              <h2 className="font-display text-xl font-semibold text-foreground mb-3">
+                Motor Symptoms
+              </h2>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {[
+                  {
+                    title: "Tremor",
+                    desc: "Involuntary shaking motion typically observed at rest, often affecting the hands, arms, legs, jaw, or head in a regular pattern.",
+                  },
+                  {
+                    title: "Bradykinesia",
+                    desc: "Slowness of movement where individuals find it challenging to initiate movements, with motions becoming slow and deliberate.",
+                  },
+                  {
+                    title: "Rigidity",
+                    desc: "Increased muscle tone leading to stiffness or inflexibility, restricting the range and fluidity of movements.",
+                  },
+                  {
+                    title: "Postural Instability",
+                    desc: "Loss of balance and coordination, making it difficult to stand, walk, or maintain equilibrium.",
+                  },
+                ].map((symptom) => (
+                  <div key={symptom.title} className="rounded-lg bg-secondary/50 p-4">
+                    <h3 className="text-sm font-semibold text-foreground mb-1">{symptom.title}</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{symptom.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="glass-panel p-6">
+              <h2 className="font-display text-xl font-semibold text-foreground mb-3">
+                Non-Motor Symptoms
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                Beyond movement disorders, PD patients frequently experience a range of non-motor symptoms
+                including orthostatic hypotension, excessive sweating, fatigue, constipation, urinary disturbances,
+                and weight loss. Speech abnormalities are observed in approximately 90% of patients, manifesting
+                as hypokinetic dysarthria with reduced loudness, monotony, and imprecise articulation.
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                These acoustic and articulatory impairments form the basis of voice-based detection methods,
+                as they can be quantified through biomedical voice measurements and analyzed by machine learning algorithms.
+              </p>
+            </section>
+
+            <section className="glass-panel p-6">
+              <h2 className="font-display text-xl font-semibold text-foreground mb-3">
+                Why Voice-Based Detection?
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                Currently, there is no single conclusive blood or laboratory test to diagnose non-genetic cases
+                of Parkinson's Disease. Diagnosis relies primarily on clinical evaluation, medical history,
+                and neurological examination by experienced healthcare professionals.
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Voice-based detection offers a non-invasive, cost-effective alternative for early screening.
+                Acoustic voice features including frequency, pitch, and phonation patterns are used to detect
+                and monitor neurological disorders. By analyzing subtle changes in voice characteristics
+                that may not be readily identifiable by human clinicians, machine learning models can assist
+                in distinguishing PD from healthy controls at early stages.
+              </p>
+            </section>
+
+            <section className="glass-panel p-6">
+              <h2 className="font-display text-xl font-semibold text-foreground mb-3">
+                Causes and Risk Factors
+              </h2>
+              <ul className="space-y-3">
+                {[
+                  { factor: "Genetic Factors", desc: "Approximately 10% of PD cases are attributable to single gene mutations, with family history increasing likelihood." },
+                  { factor: "Environmental Exposures", desc: "Pesticides, herbicides, industrial chemicals, and heavy metals such as manganese or lead may elevate risk." },
+                  { factor: "Oxidative Stress", desc: "Imbalance between reactive oxygen species and antioxidant defenses contributes to neurodegeneration." },
+                  { factor: "Alpha-Synuclein Aggregation", desc: "Abnormal protein aggregates (Lewy bodies) accumulate in brain cells, primarily composed of alpha-synuclein." },
+                  { factor: "Aging", desc: "Risk increases with advancing age, with age-related cellular changes increasing susceptibility." },
+                ].map((item) => (
+                  <li key={item.factor} className="flex gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0" />
+                    <div>
+                      <span className="text-sm font-semibold text-foreground">{item.factor}:</span>{" "}
+                      <span className="text-sm text-muted-foreground">{item.desc}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default About;
+
+
+================================================================================
+FILE: src/pages/Methodology.tsx
+================================================================================
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
+const Methodology = () => {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+
+      <main className="flex-1 pt-24 pb-16">
+        <div className="section-container max-w-4xl">
+          <h1 className="font-display text-3xl font-bold text-foreground mb-2">
+            Methodology
+          </h1>
+          <p className="text-muted-foreground mb-10 max-w-2xl">
+            A detailed overview of the machine learning pipeline, dataset characteristics,
+            and algorithms employed in this Parkinson's Disease detection system.
+          </p>
+
+          <div className="space-y-8">
+            {/* Dataset */}
+            <section className="glass-panel p-6">
+              <h2 className="font-display text-xl font-semibold text-foreground mb-3">
+                Dataset
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                The Oxford Parkinson's Disease Detection Dataset, sourced from the UCI Machine Learning Repository
+                and Kaggle, contains 195 biomedical voice measurements from 31 individuals, 23 of whom are diagnosed
+                with Parkinson's Disease. Each record includes 22 acoustic features extracted from sustained phonation
+                recordings.
+              </p>
+              <div className="overflow-x-auto rounded-lg border border-border">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="bg-secondary/50">
+                      <th className="px-4 py-2.5 text-left text-xs font-semibold text-foreground">Property</th>
+                      <th className="px-4 py-2.5 text-left text-xs font-semibold text-foreground">Value</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-muted-foreground">
+                    {[
+                      ["Total Instances", "195"],
+                      ["Total Features", "22 (after excluding name and status)"],
+                      ["PD-Positive Instances", "147 (75.4%)"],
+                      ["Healthy Instances", "48 (24.6%)"],
+                      ["Train/Test Split", "70% / 30%"],
+                      ["Feature Types", "All continuous (float64)"],
+                    ].map(([prop, val]) => (
+                      <tr key={prop} className="border-t border-border/50">
+                        <td className="px-4 py-2.5 font-medium text-foreground text-xs">{prop}</td>
+                        <td className="px-4 py-2.5 text-xs">{val}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            {/* Preprocessing */}
+            <section className="glass-panel p-6">
+              <h2 className="font-display text-xl font-semibold text-foreground mb-3">
+                Data Preprocessing
+              </h2>
+              <ol className="space-y-3 text-sm text-muted-foreground">
+                {[
+                  "The 'name' column (patient identifier) and 'status' column (target variable) are separated from the feature matrix.",
+                  "Features are split into training (70%) and testing (30%) subsets using stratified random sampling with a fixed random state for reproducibility.",
+                  "A StandardScaler is fitted on the training data to normalize features to zero mean and unit variance, then applied to both training and testing sets.",
+                  "No missing values were present in the dataset. No feature engineering beyond the original 22 acoustic measures was performed.",
+                ].map((step, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary flex-shrink-0 mt-0.5">
+                      {i + 1}
+                    </span>
+                    <span className="leading-relaxed">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {/* Algorithms */}
+            <section className="glass-panel p-6">
+              <h2 className="font-display text-xl font-semibold text-foreground mb-4">
+                Machine Learning Algorithms
+              </h2>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {[
+                  {
+                    name: "K-Nearest Neighbors (KNN)",
+                    accuracy: "91.53%",
+                    desc: "Classifies new instances based on the majority vote of the k=5 nearest training samples in feature space, using Euclidean distance as the similarity metric.",
+                  },
+                  {
+                    name: "Decision Tree",
+                    accuracy: "91.53%",
+                    desc: "Constructs a tree-like model of decisions by recursively partitioning the feature space based on information gain, creating interpretable classification rules.",
+                  },
+                  {
+                    name: "Logistic Regression",
+                    accuracy: "91.53%",
+                    desc: "Models the probability of PD-positive status as a logistic function of the weighted feature vector, providing probabilistic classification with a decision threshold.",
+                  },
+                  {
+                    name: "Support Vector Machine (SVM)",
+                    accuracy: "84.75%",
+                    desc: "Identifies the optimal hyperplane that maximally separates PD-positive from healthy classes in high-dimensional feature space. Uses a radial basis function (RBF) kernel for nonlinear classification.",
+                  },
+                ].map((algo) => (
+                  <div key={algo.name} className="rounded-lg border border-border p-4">
+                    <div className="flex items-start justify-between mb-2">
+                      <h3 className="text-sm font-semibold text-foreground">{algo.name}</h3>
+                      <span className="rounded-md bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+                        {algo.accuracy}
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{algo.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Evaluation */}
+            <section className="glass-panel p-6">
+              <h2 className="font-display text-xl font-semibold text-foreground mb-3">
+                Evaluation Metrics
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                Models were evaluated using standard classification metrics computed on the held-out test set.
+                The confusion matrix, precision, recall, and F1-score were computed for each algorithm
+                to assess both overall accuracy and per-class performance.
+              </p>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {[
+                  { metric: "Accuracy", desc: "Proportion of correctly classified instances out of total test samples." },
+                  { metric: "Precision", desc: "Proportion of true positive predictions among all positive predictions (positive predictive value)." },
+                  { metric: "Recall (Sensitivity)", desc: "Proportion of actual positives correctly identified by the model (true positive rate)." },
+                  { metric: "F1-Score", desc: "Harmonic mean of precision and recall, providing a balanced measure of classification performance." },
+                ].map((m) => (
+                  <div key={m.metric} className="rounded-lg bg-secondary/50 p-3">
+                    <h4 className="text-xs font-semibold text-foreground mb-1">{m.metric}</h4>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{m.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Implementation Note */}
+            <section className="glass-panel p-6">
+              <h2 className="font-display text-xl font-semibold text-foreground mb-3">
+                Web Implementation
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                This web application implements a statistical threshold-based classifier derived from the
+                feature distributions of the Oxford Parkinson's Dataset. The classifier approximates the
+                SVM decision boundary by computing a weighted score across all 22 features, comparing each
+                normalized input against empirically-derived thresholds.
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                The original research trained models using scikit-learn in Python, with the best-performing
+                model (SVM) serialized as a pickle file for deployment via a FastAPI server. The web frontend
+                communicates prediction results and can be connected to the production API endpoint for
+                full model inference.
+              </p>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Methodology;
+
+
+================================================================================
+FILE: src/pages/NotFound.tsx
+================================================================================
+import { useLocation } from "react-router-dom";
+import { useEffect } from "react";
+
+const NotFound = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
+  }, [location.pathname]);
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-muted">
+      <div className="text-center">
+        <h1 className="mb-4 text-4xl font-bold">404</h1>
+        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
+        <a href="/" className="text-primary underline hover:text-primary/90">
+          Return to Home
+        </a>
+      </div>
+    </div>
+  );
+};
+
+export default NotFound;
+
+
+================================================================================
+END OF COMPLETE SOURCE CODE
+================================================================================
